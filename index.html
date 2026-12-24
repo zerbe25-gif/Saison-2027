@@ -31,6 +31,7 @@
       color: var(--ivory);
       font-family: 'Inter', sans-serif;
       -webkit-text-size-adjust: 100%;
+      max-width: 100%; overflow-x: clip;
     }
 
     html.curtain-locked,
@@ -49,6 +50,7 @@
         radial-gradient(circle at 15% 35%, rgba(110, 14, 38, 0.35), transparent 50%),
         radial-gradient(circle at 85% 65%, rgba(184, 140, 42, 0.12), transparent 50%),
         linear-gradient(180deg, #1b040a 0%, #120206 55%, #0c0104 100%);
+      max-width: 100%;
     }
 
     .font-serif-display {
@@ -340,7 +342,8 @@
   <!-- =====================================================================
        ОСНОВНОЙ КОНТЕНТ СЦЕНЫ
        ===================================================================== -->
-  <div id="main-stage" class="relative min-h-[100dvh] velvet-folds">
+  <div id="main-stage" class="relative min-h-[100dvh] w-full max-w-full overflow-x-clip velvet-folds">
+
     <div
       class="spotlight-glow pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[95vw] max-w-4xl h-64 rounded-full blur-3xl"
       style="background: radial-gradient(circle, rgba(229,193,88,0.22) 0%, rgba(184,140,42,0.06) 55%, transparent 75%);"
