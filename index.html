@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru" class="curtain-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Театральный занавес и золотой билет — Badisches Staatstheater Karlsruhe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --velvet-dark: #160308;
+      --velvet-mid: #2b0610;
+      --velvet-light: #440b1b;
+      --gold-bright: #e5c158;
+      --gold-leaf-deep: #966d1d;
+      --gold-warm: #cfa13a;
+      --gold-deep: #b88c2a;
+      --ivory: #f9f3e3;
+      --ivory-muted: #dfd3b8;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--velvet-dark);
+      color: var(--ivory);
+      font-family: 'Inter', sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    html.curtain-locked,
+    html.curtain-locked body {
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(229, 193, 88, 0.14), transparent 55%),
+        radial-gradient(circle at 15% 35%, rgba(110, 14, 38, 0.35), transparent 50%),
+        radial-gradient(circle at 85% 65%, rgba(184, 140, 42, 0.12), transparent 50%),
+        linear-gradient(180deg, #1b040a 0%, #120206 55%, #0c0104 100%);
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .velvet-folds {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(0, 0, 0, 0.28) 18px,
+        rgba(229, 193, 88, 0.04) 32px,
+        rgba(0, 0, 0, 0.32) 48px
+      );
+    }
+
+    /* =====================================================================
+       СЦЕНА (СКРЫТА ПОКА ОПУЩЕН ЗАНАВЕС, ЧТОБЫ НИЧЕГО НЕ ПРОСВЕЧИВАЛО)
+       ===================================================================== */
+    #main-stage {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.6s ease 0.2s, visibility 0.6s ease 0.2s;
+    }
+
+    #main-stage.is-revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       ЗАНАВЕС, ПОДНИМАЮЩИЙСЯ ВВЕРХ (ФИКСИРОВАН, БЕЗ ПРОКРУТКИ)
+       ===================================================================== */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      z-index: 60;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      background-color: #140207;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #curtain-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-sheet {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(229, 193, 88, 0.08), transparent 62%),
+        repeating-linear-gradient(
+          90deg,
+          #24050d 0px,
+          #460b1c 18px,
+          #190309 34px,
+          #380816 50px
+        );
+      box-shadow:
+        inset 0 0 90px rgba(0, 0, 0, 0.8),
+        0 14px 40px rgba(0, 0, 0, 0.85);
+      border-bottom: 1.5px solid var(--gold-leaf-deep);
+      transform: translateY(0);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+
+    .curtain-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 54px;
+      padding-top: env(safe-area-inset-top);
+      background: linear-gradient(180deg, #0e0105 0%, #26050e 78%, #410a19 100%);
+      border-bottom: 1.5px solid var(--gold-leaf-deep);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+
+    #curtain-overlay.opening .curtain-sheet,
+    #curtain-overlay.opening .curtain-valance {
+      transform: translateY(-106%);
+    }
+
+    .curtain-cta-box {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 28rem;
+      height: 100%;
+      margin: 0 auto;
+      padding: calc(4.25rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    #curtain-overlay.opening .curtain-cta-box {
+      opacity: 0;
+      transform: translateY(-28vh);
+    }
+
+    .curtain-divider-accent {
+      width: 4.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-leaf-deep), transparent);
+      margin: 0.9rem auto 1.15rem;
+    }
+
+    /* =====================================================================
+       ЗОЛОТОЙ БИЛЕТ И СОФИТЫ
+       ===================================================================== */
+    .golden-ticket {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 244, 196, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(229, 193, 88, 0.22), transparent 48%),
+        linear-gradient(135deg, #2b0711 0%, #1b040a 48%, #2d0812 100%);
+      border: 2px solid var(--gold-bright);
+      box-shadow:
+        0 0 0 6px rgba(229, 193, 88, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 0 36px rgba(229, 193, 88, 0.14);
+    }
+
+    .golden-ticket::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(229, 193, 88, 0.55);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        opacity: 0.85;
+        transform: translateY(-4px) scale(1.04);
+      }
+    }
+
+    .spotlight-glow {
+      animation: spotlightPulse 6s ease-in-out infinite;
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: hover) {
+      .performance-card:hover {
+        border-color: var(--gold-bright);
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 24px rgba(229, 193, 88, 0.18);
+        transform: translateY(-3px);
+      }
+
+      .performance-card:hover .card-img {
+        transform: scale(1.03);
+      }
+    }
+
+    .card-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f0d27a 0%, #d4a638 50%, #b88c2a 100%);
+      color: #190409;
+      box-shadow: 0 8px 24px rgba(229, 193, 88, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(229, 193, 88, 0.4);
+    }
+
+    .btn-gold:active {
+      transform: translateY(1px);
+    }
+
+    .btn-velvet-outline {
+      background: rgba(43, 6, 16, 0.65);
+      color: var(--ivory);
+      border: 1px solid rgba(229, 193, 88, 0.55);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-velvet-outline:hover {
+      background: rgba(68, 11, 27, 0.9);
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    #toast-banner {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    #toast-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[#e5c158] selection:text-[#160308]">
+  <!-- =====================================================================
+       ЭКРАН ЗАНАВЕСА (ПОДНИМАЕТСЯ ВВЕРХ)
+       ===================================================================== -->
+  <div id="curtain-overlay" role="dialog" aria-modal="true" aria-label="Театральный занавес">
+    <div class="curtain-sheet" aria-hidden="true"></div>
+
+    <div class="curtain-valance flex items-center justify-center px-3 sm:px-4 py-2">
+      <span class="font-serif-display tracking-[0.16em] sm:tracking-[0.25em] text-[11px] sm:text-sm uppercase text-[#e5c158] text-center leading-snug">
+        Badisches Staatstheater Karlsruhe • Saison 2026/2027
+      </span>
+    </div>
+
+    <div class="curtain-cta-box">
+      <div class="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-[#e5c158]/45 bg-[#160308]/85 text-[#e5c158] text-[11px] uppercase tracking-[0.2em] mb-4">
+        <span>Подарочное приглашение</span>
+      </div>
+
+      <h1 class="font-serif-display text-[#f9f3e3] drop-shadow-lg">
+        <span class="block text-[2.35rem] leading-[1.05] font-semibold tracking-wide">Das Jahr 2027</span>
+        <span class="block text-[1.45rem] leading-[1.2] font-medium text-[#e5c158] mt-1.5">Die Oper, das Ballett, das Drama</span>
+      </h1>
+
+      <div class="curtain-divider-accent" aria-hidden="true"></div>
+
+      <p class="text-[13px] text-[#dfd3b8] leading-relaxed mb-7 max-w-xs">
+        Sieben unvergessliche Abende · Badisches Staatstheater Karlsruhe · Frühling / Sommer 2027
+      </p>
+
+      <button
+        id="open-curtain-btn"
+        type="button"
+        class="btn-gold font-semibold px-8 py-[9px] min-h-[42px] rounded-full text-sm tracking-wide inline-flex items-center justify-center gap-2.5 cursor-pointer"
+      >
+        <span>Занавес</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ОСНОВНОЙ КОНТЕНТ СЦЕНЫ
+       ===================================================================== -->
+  <div id="main-stage" class="relative min-h-[100dvh] velvet-folds">
+    <div
+      class="spotlight-glow pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[95vw] max-w-4xl h-64 rounded-full blur-3xl"
+      style="background: radial-gradient(circle, rgba(229,193,88,0.22) 0%, rgba(184,140,42,0.06) 55%, transparent 75%);"
+    ></div>
+
+    <header class="relative z-10 max-w-3xl mx-auto px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#e5c158] shadow-[0_0_12px_#e5c158] shrink-0"></span>
+          <span class="font-serif-display text-lg tracking-wide text-[#f9f3e3] truncate">
+            Badisches Staatstheater Karlsruhe
+          </span>
+        </div>
+        <button
+          id="reopen-curtain-btn"
+          type="button"
+          class="btn-velvet-outline shrink-0 text-xs px-3.5 py-2 min-h-[40px] rounded-full cursor-pointer whitespace-nowrap"
+        >
+          Опустить занавес
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10 max-w-3xl mx-auto px-4 pt-3 pb-16">
+      <!-- ЗОЛОТОЙ БИЛЕТ -->
+      <section class="mb-10">
+        <div class="golden-ticket rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-col gap-2.5 pb-5 border-b border-[#e5c158]/25">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-[#e5c158] font-medium">
+              Подарочный абонемент • Golden Pass
+            </p>
+            <h2 class="font-serif-display text-[2.1rem] leading-[1.08] font-bold text-[#f9f3e3]">
+              Золотой билет в театр
+            </h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#e5c158]/15 border border-[#e5c158]/40 text-[#e5c158] text-xs font-medium">
+                Сезон 2026 / 2027
+              </span>
+              <p class="text-xs text-[#dfd3b8]">7 вечеров • Großes Haus &amp; Kleines Haus</p>
+            </div>
+          </div>
+
+          <div class="py-6">
+            <p class="font-serif-display italic text-2xl text-[#e5c158] mb-4">
+              С любовью и предвкушением прекрасных вечеров
+            </p>
+            <p class="text-sm text-[#f9f3e3]/90 leading-relaxed mb-6">
+              Этот абонемент — следующая, третья глава нашего культурного просвещения. В 27-м году местом для дальнейшего развития эстетического вкуса и чувства прекрасного станет сцена
+              <strong class="text-[#e5c158] font-medium">Badisches Staatstheater Karlsruhe</strong>.
+            </p>
+
+            <div class="bg-[#140207]/75 border border-[#e5c158]/35 rounded-2xl p-5 space-y-3">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-[#dfd3b8]">Театр</div>
+              <div class="font-serif-display text-xl text-[#f9f3e3] font-semibold leading-snug">
+                Badisches Staatstheater Karlsruhe
+              </div>
+              <div class="pt-3 border-t border-[#e5c158]/20 flex items-center justify-between gap-3 text-xs text-[#e5c158]">
+                <span>Январь — Июль 2027</span>
+                <span>№ 2026-KA-07</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-[#e5c158]/25 flex flex-col gap-2 text-xs text-[#dfd3b8]">
+            <span class="text-[#e5c158] font-medium tracking-wider uppercase">Karlsruhe • 2026/2027</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- АФИША СПЕКТАКЛЕЙ (СТРОГО СВЕРХУ ВНИЗ) -->
+      <section aria-labelledby="program-heading">
+        <div class="flex flex-col gap-4 mb-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-[#e5c158]">Афиша абонемента</p>
+            <h2 id="program-heading" class="font-serif-display text-3xl font-semibold text-[#f9f3e3] mt-1">
+              Вечера сезона 2027 года
+            </h2>
+          </div>
+
+          <div id="genre-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Фильтр по жанрам">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn active-filter shrink-0 min-h-[40px] px-4 py-2 rounded-full text-xs font-medium bg-[#e5c158] text-[#160308] cursor-pointer transition"
+            >
+              Все (7)
+            </button>
+            <button
+              type="button"
+              data-filter="Опера"
+              class="filter-btn shrink-0 min-h-[40px] px-4 py-2 rounded-full text-xs font-medium bg-[#2b0610]/80 text-[#f9f3e3] border border-[#e5c158]/35 hover:border-[#e5c158] cursor-pointer transition"
+            >
+              Опера
+            </button>
+            <button
+              type="button"
+              data-filter="Балет"
+              class="filter-btn shrink-0 min-h-[40px] px-4 py-2 rounded-full text-xs font-medium bg-[#2b0610]/80 text-[#f9f3e3] border border-[#e5c158]/35 hover:border-[#e5c158] cursor-pointer transition"
+            >
+              Балет
+            </button>
+            <button
+              type="button"
+              data-filter="Драма"
+              class="filter-btn shrink-0 min-h-[40px] px-4 py-2 rounded-full text-xs font-medium bg-[#2b0610]/80 text-[#f9f3e3] border border-[#e5c158]/35 hover:border-[#e5c158] cursor-pointer transition"
+            >
+              Драма
+            </button>
+          </div>
+        </div>
+
+        <div id="performances-grid" class="grid grid-cols-1 gap-5">
+          <!-- Карточки рендерятся через JavaScript -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-[#e5c158]/20 bg-[#0e0205]/85 py-7 px-4 pb-[max(1.75rem,env(safe-area-inset-bottom))] text-center text-xs text-[#dfd3b8]">
+      <div class="max-w-3xl mx-auto flex flex-col items-center gap-2">
+        <span class="font-serif-display text-base text-[#e5c158]">
+          Badisches Staatstheater Karlsruhe • Золотой билет 2026/2027
+        </span>
+        <span>Подготовлено с теплом в подарок к театральному сезону</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ СПЕКТАКЛЯ (МОБИЛЬНЫЙ ВИД)
+       ===================================================================== -->
+  <div
+    id="performance-modal"
+    class="fixed inset-0 z-50 hidden items-end justify-center p-0 bg-black/80 backdrop-blur-sm overflow-x-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-panel"
+      class="relative flex flex-col w-full max-w-[100vw] max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-3xl bg-[#1d040b] border-t border-[#e5c158]/60 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-[#f9f3e3] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+    >
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Закрыть окно"
+        class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-[#120206]/85 border border-[#e5c158]/50 text-[#e5c158] hover:bg-[#e5c158] hover:text-[#160308] flex items-center justify-center transition cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-media-container" class="relative shrink-0 h-48 w-full overflow-hidden bg-[#120206]"></div>
+
+      <div class="relative z-10 flex-1 shrink-0 p-4 sm:p-5 space-y-4 min-w-0 bg-[#1d040b]">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="modal-genre" class="px-3 py-1 rounded-full bg-[#e5c158]/15 border border-[#e5c158]/40 text-[#e5c158] font-medium"></span>
+          <span id="modal-venue" class="px-3 py-1 rounded-full bg-[#2b0610] border border-[#e5c158]/25 text-[#dfd3b8]"></span>
+        </div>
+
+        <div class="min-w-0">
+          <a
+            id="modal-title-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex flex-wrap items-baseline gap-1.5 max-w-full font-serif-display text-[1.85rem] leading-tight font-bold text-[#f9f3e3] hover:text-[#e5c158] underline decoration-[#e5c158]/45 underline-offset-4 transition-colors break-words"
+            title="Открыть страницу спектакля на сайте театра"
+          >
+            <span id="modal-title" class="break-words"></span>
+            <svg class="w-4 h-4 shrink-0 text-[#e5c158]/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5m0 0v5m0-5L10 14M5 9v10h10" />
+            </svg>
+          </a>
+          <p id="modal-subtitle" class="text-xs text-[#e5c158] mt-1.5 font-medium break-words"></p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 bg-[#140207] border border-[#e5c158]/25 rounded-2xl p-3.5 text-sm">
+          <div class="min-w-0">
+            <span class="text-xs uppercase tracking-wider text-[#dfd3b8] block">Дата</span>
+            <span id="modal-date" class="font-medium text-[#f9f3e3] mt-0.5 block break-words"></span>
+          </div>
+          <div class="min-w-0">
+            <span class="text-xs uppercase tracking-wider text-[#dfd3b8] block">Начало</span>
+            <span id="modal-time" class="font-medium text-[#f9f3e3] mt-0.5 block break-words"></span>
+          </div>
+        </div>
+
+        <p id="modal-synopsis" class="text-sm text-[#f9f3e3]/90 leading-relaxed break-words"></p>
+
+        <div class="pt-2 border-t border-[#e5c158]/20">
+          <button
+            id="modal-ics-btn"
+            type="button"
+            class="btn-gold w-full min-h-[48px] px-4 py-3 rounded-2xl text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Скачать событие в календарь (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div
+    id="toast-banner"
+    class="fixed left-4 right-4 z-50 rounded-2xl bg-[#2b0610] border border-[#e5c158] px-4 py-3 text-xs text-[#f9f3e3] shadow-2xl flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-[#e5c158] shrink-0"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    const PERFORMANCES = [
+      {
+        id: 'les-boreades',
+        title: 'Les Boréades',
+        subtitle: 'Жан-Филипп Рамо • Французская барочная опера • 3h 30, 1 Pause',
+        genre: 'Опера',
+        dateDisplay: '15.01.2027',
+        dateFormattedRu: '15 января 2027, пятница',
+        time: '19:00',
+        venue: 'Großes Haus',
+        image: 'Les Boreades.jpg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3774/',
+        isoStart: '20270115T190000',
+        isoEnd: '20270115T214500',
+        accentFrom: '#1f293d',
+        accentTo: '#2b0610',
+        synopsis:
+          'Редкая и сияющая французская барочная трагедия-опера Жана-Филиппа Рамо. В центре истории — царевна Альсида из рода Бореадов, которой предстоит сделать выбор между государственным долгом, притязаниями женихов и подлинной любовью на фоне изысканной музыки и танцевальных сцен.'
+      },
+      {
+        id: 'the-boys-are-kissing',
+        title: 'The boys are kissing',
+        subtitle: 'Зак Брайделл • Современная драма',
+        genre: 'Драма',
+        dateDisplay: '05.02.2027',
+        dateFormattedRu: '5 февраля 2027, пятница',
+        time: '19:00',
+        venue: 'Kleines Haus',
+        image: 'The Boza are Kissing.jpeg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3901/',
+        isoStart: '20270205T190000',
+        isoEnd: '20270205T204500',
+        accentFrom: '#2d3b1e',
+        accentTo: '#2b0610',
+        synopsis:
+          'Живая, чуткая и порой дерзкая современная пьеса о взрослении, поиске собственного голоса, первой влюблённости и дружбе. Камерное пространство Kleines Haus делает каждую интонацию особенно близкой и откровенной.'
+      },
+      {
+        id: 'die-tote-stadt',
+        title: 'Die tote Stadt',
+        subtitle: 'Эрих Вольфганг Корнгольд • Символистская опера • ca. 2h 45, 1 Pause ',
+        genre: 'Опера',
+        dateDisplay: '26.03.2027',
+        dateFormattedRu: '26 марта 2027, пятница',
+        time: '18:00',
+        venue: 'Großes Haus',
+        image: 'Die tote Stadt.jpg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3893/',
+        isoStart: '20270326T180000',
+        isoEnd: '20270326T205000',
+        accentFrom: '#4a350b',
+        accentTo: '#1c050b',
+        synopsis:
+          'Роскошная, тревожная и гипнотическая партитура Корнгольда по мотивам повести «Мёртвый Брюгге». Вдовец Пауль хранит память об умершей жене как святыню, пока встреча с танцовщицей Мариеттой не размывает границу между воспоминанием, наваждением и реальностью.'
+      },
+      {
+        id: 'lohengrin',
+        title: 'Lohengrin',
+        subtitle: 'Рихард Вагнер • Романтическая опера • ca. 4h 40, 2 Pausen',
+        genre: 'Опера',
+        dateDisplay: '25.04.2027',
+        dateFormattedRu: '25 апреля 2027, воскресенье',
+        time: '17:00',
+        venue: 'Großes Haus',
+        image: 'Lohengrin.jpg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3775/',
+        isoStart: '20270425T170000',
+        isoEnd: '20270425T211500',
+        accentFrom: '#262b36',
+        accentTo: '#180409',
+        synopsis:
+          'Один из самых величественных романтических шедевров Рихарда Вагнера. Таинственный рыцарь в сияющих доспехах приходит на помощь оклеветанной Эльзе Брабантской, но ставит главное условие: она никогда не должна спрашивать о его имени и происхождении.'
+      },
+      {
+        id: 'breaking-the-waves',
+        title: 'Breaking the Waves',
+        subtitle: 'По мотивам Ларса фон Триера • Драма • ca. 3h 00, 1 Pause',
+        genre: 'Драма',
+        dateDisplay: '07.05.2027',
+        dateFormattedRu: '7 мая 2027, пятница',
+        time: '19:00',
+        venue: 'Kleines Haus',
+        image: 'Breaking the Waves.jpg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3776/',
+        isoStart: '20270507T190000',
+        isoEnd: '20270507T211500',
+        accentFrom: '#1f2833',
+        accentTo: '#2b0610',
+        synopsis:
+          'Пронзительная сценическая драма о силе веры, любви и самоотречении в замкнутой общине. Контраст между суровыми правилами окружения и внутренней чистотой главной героини создаёт напряжённый и глубокий театральный опыт.'
+      },
+      {
+        id: 'black-lights',
+        title: 'Black Lights',
+        subtitle: 'Экман • Ребек • дос Сантос • Балетный вечер • ca. 1h 30',
+        genre: 'Балет',
+        dateDisplay: '02.07.2027',
+        dateFormattedRu: '2 июля 2027, пятница',
+        time: '19:30',
+        venue: 'Großes Haus',
+        image: 'Black Lichts 1.jpeg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3909/',
+        isoStart: '20270702T193000',
+        isoEnd: '20270702T213000',
+        accentFrom: '#3b1826',
+        accentTo: '#120206',
+        synopsis:
+          'Энергичный и выразительный вечер современного танца в исполнении труппы Staatsballett Karlsruhe. Хореография Александра Экмана, Раймондо Ребека и Джонатана дос Сантоса раскрывает пластику, ритм, юмор и игру света и тени.'
+      },
+      {
+        id: 'il-trittico',
+        title: 'Il trittico',
+        subtitle: 'Джакомо Пуччини • Три одноактные оперы',
+        genre: 'Опера',
+        dateDisplay: '23.07.2027',
+        dateFormattedRu: '23 июля 2027, пятница',
+        time: '19:00',
+        venue: 'Großes Haus',
+        image: 'Il Trittico.jpeg',
+        url: 'https://www.staatstheater-karlsruhe.de/programm/info/3898/',
+        isoStart: '20270723T190000',
+        isoEnd: '20270723T220000',
+        accentFrom: '#6e0d25',
+        accentTo: '#1a040a',
+        synopsis:
+          'Знаменитый триптих Пуччини объединяет три совершенно разных мира в одном вечере: суровую драму «Плащ» (Il tabarro), глубоко трогательную «Сестру Анджелику» (Suor Angelica) и остроумную комедию «Джанни Скикки» (Gianni Schicchi).'
+      }
+    ];
+
+    function createFallbackArtworkSvg(perf) {
+      const safeTitle = perf.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeGenre = perf.genre.toUpperCase();
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center select-none"
+             style="background: radial-gradient(circle at 50% 25%, rgba(229,193,88,0.22), transparent 60%), linear-gradient(145deg, ${perf.accentFrom}, ${perf.accentTo});">
+          <div class="w-12 h-12 rounded-full border border-[#e5c158]/60 flex items-center justify-center mb-3 text-[#e5c158]">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            </svg>
+          </div>
+          <span class="text-[10px] tracking-[0.28em] text-[#e5c158]/90 uppercase mb-1">${safeGenre} • ${perf.venue}</span>
+          <span class="font-serif-display text-2xl font-semibold text-[#f9f3e3] leading-snug">${safeTitle}</span>
+          <span class="text-xs text-[#dfd3b8]/80 mt-2">${perf.dateDisplay} • ${perf.time}</span>
+        </div>
+      `;
+    }
+
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      banner.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.remove('show');
+      }, 3400);
+    }
+
+    function escapeIcsText(text) {
+      return String(text || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\n/g, '\\n');
+    }
+
+    function buildIcsContent(items) {
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const events = items.map((item, idx) => {
+        const uid = `karlsruhe-2627-${item.id}-${idx}@staatstheater-karlsruhe.de`;
+        const summary = `${item.title} — Badisches Staatstheater Karlsruhe`;
+        const location = `${item.venue}, Badisches Staatstheater Karlsruhe, Baumeisterstraße 11, 76137 Karlsruhe`;
+        const description = `${item.subtitle}. ${item.synopsis}${item.url ? ` ${item.url}` : ''}`;
+
+        return [
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART;TZID=Europe/Berlin:${item.isoStart}`,
+          `DTEND;TZID=Europe/Berlin:${item.isoEnd}`,
+          `SUMMARY:${escapeIcsText(summary)}`,
+          `LOCATION:${escapeIcsText(location)}`,
+          `DESCRIPTION:${escapeIcsText(description)}`,
+          'END:VEVENT'
+        ].join('\r\n');
+      });
+
+      return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Golden Ticket Karlsruhe 2026-2027//RU',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+    }
+
+    function downloadIcsFile(items, filename) {
+      try {
+        const icsContent = buildIcsContent(items);
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Файл календаря «${filename}» сохранён`);
+      } catch (err) {
+        console.error('Ошибка при формировании .ics:', err);
+        showToast('Не удалось сформировать файл календаря');
+      }
+    }
+
+    let activeFilter = 'all';
+    let scrollObserver = null;
+
+    function setupScrollReveal() {
+      const cards = document.querySelectorAll('.reveal-card');
+      if (scrollObserver) {
+        scrollObserver.disconnect();
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        cards.forEach((c) => c.classList.add('is-visible'));
+        return;
+      }
+
+      scrollObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              scrollObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      );
+
+      cards.forEach((card, index) => {
+        card.style.transitionDelay = `${Math.min(index * 60, 300)}ms`;
+        scrollObserver.observe(card);
+      });
+    }
+
+    function renderPerformances() {
+      const grid = document.getElementById('performances-grid');
+      const filtered =
+        activeFilter === 'all'
+          ? PERFORMANCES
+          : PERFORMANCES.filter((p) => p.genre === activeFilter);
+
+      grid.innerHTML = '';
+
+      filtered.forEach((perf) => {
+        const article = document.createElement('article');
+        article.className =
+          'reveal-card performance-card group rounded-3xl overflow-hidden bg-[#1e040b]/90 border border-[#e5c158]/30 flex flex-col cursor-pointer';
+        article.setAttribute('tabindex', '0');
+        article.setAttribute('role', 'button');
+        article.setAttribute('aria-label', `${perf.title}, ${perf.dateDisplay}, ${perf.time}`);
+
+        const mediaWrapper = document.createElement('div');
+        mediaWrapper.className = 'relative h-48 w-full overflow-hidden bg-[#120206]';
+
+        const badgeHtml = `
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1e040b] via-transparent to-black/25"></div>
+          <div class="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#140207]/85 text-[#e5c158] border border-[#e5c158]/45 backdrop-blur-sm">
+              ${perf.genre}
+            </span>
+          </div>
+          <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-xs text-[#f9f3e3]">
+            <span class="px-2.5 py-1 rounded-full bg-[#140207]/85 border border-[#e5c158]/30 font-medium whitespace-nowrap">
+              ${perf.dateDisplay} • ${perf.time}
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-[#2b0610]/90 border border-[#e5c158]/30 text-[#dfd3b8] truncate">
+              ${perf.venue}
+            </span>
+          </div>
+        `;
+
+        const img = document.createElement('img');
+        img.src = perf.image;
+        img.alt = `${perf.title} — ${perf.venue}`;
+        img.className = 'card-img w-full h-full object-cover';
+        img.loading = 'lazy';
+        img.onerror = function () {
+          mediaWrapper.innerHTML = createFallbackArtworkSvg(perf) + badgeHtml;
+        };
+
+        mediaWrapper.appendChild(img);
+        mediaWrapper.insertAdjacentHTML('beforeend', badgeHtml);
+
+        const bodyDiv = document.createElement('div');
+        bodyDiv.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
+        bodyDiv.innerHTML = `
+          <div>
+            <h3 class="font-serif-display text-2xl font-bold text-[#f9f3e3] group-hover:text-[#e5c158] transition-colors">
+              ${perf.title}
+            </h3>
+            <p class="text-xs text-[#e5c158]/90 mt-1 font-medium">${perf.subtitle}</p>
+            <p class="text-sm text-[#dfd3b8] mt-3 line-clamp-3 leading-relaxed">${perf.synopsis}</p>
+          </div>
+          <div class="pt-3 border-t border-[#e5c158]/15 flex items-center justify-between text-xs font-medium text-[#e5c158]">
+            <span>Подробнее и календарь</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        `;
+
+        article.appendChild(mediaWrapper);
+        article.appendChild(bodyDiv);
+
+        const openDetail = () => openPerformanceModal(perf);
+        article.addEventListener('click', openDetail);
+        article.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetail();
+          }
+        });
+
+        grid.appendChild(article);
+      });
+
+      setupScrollReveal();
+    }
+
+    let currentModalPerf = null;
+
+    function openPerformanceModal(perf) {
+      currentModalPerf = perf;
+      const modal = document.getElementById('performance-modal');
+      const panel = document.getElementById('modal-panel');
+      const mediaContainer = document.getElementById('modal-media-container');
+      const titleLink = document.getElementById('modal-title-link');
+
+      document.getElementById('modal-genre').textContent = perf.genre;
+      document.getElementById('modal-venue').textContent = perf.venue;
+      document.getElementById('modal-title').textContent = perf.title;
+      titleLink.href = perf.url || '#';
+      document.getElementById('modal-subtitle').textContent = perf.subtitle;
+      document.getElementById('modal-date').textContent = perf.dateFormattedRu;
+      document.getElementById('modal-time').textContent = `${perf.time} (Badisches Staatstheater Karlsruhe)`;
+      document.getElementById('modal-synopsis').textContent = perf.synopsis;
+
+      mediaContainer.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = perf.image;
+      img.alt = perf.title;
+      img.className = 'w-full h-full object-cover';
+      img.onerror = function () {
+        mediaContainer.innerHTML = createFallbackArtworkSvg(perf);
+      };
+      mediaContainer.appendChild(img);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      panel.scrollTop = 0;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePerformanceModal() {
+      const modal = document.getElementById('performance-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      currentModalPerf = null;
+    }
+
+    let isCurtainAnimating = false;
+
+    function liftCurtain() {
+      if (isCurtainAnimating) return;
+      isCurtainAnimating = true;
+
+      const overlay = document.getElementById('curtain-overlay');
+      const stage = document.getElementById('main-stage');
+
+      overlay.classList.remove('is-hidden');
+      stage.classList.add('is-revealed');
+      window.scrollTo(0, 0);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.add('opening');
+        });
+      });
+
+      setTimeout(() => {
+        overlay.classList.add('is-hidden');
+        document.documentElement.classList.remove('curtain-locked');
+        isCurtainAnimating = false;
+        setupScrollReveal();
+      }, 1180);
+    }
+
+    function lowerCurtain() {
+      if (isCurtainAnimating) return;
+      isCurtainAnimating = true;
+
+      const overlay = document.getElementById('curtain-overlay');
+      const stage = document.getElementById('main-stage');
+
+      document.documentElement.classList.add('curtain-locked');
+      window.scrollTo(0, 0);
+      overlay.classList.remove('is-hidden');
+      overlay.classList.add('opening');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.remove('opening');
+        });
+      });
+
+      setTimeout(() => {
+        stage.classList.remove('is-revealed');
+        isCurtainAnimating = false;
+      }, 1150);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPerformances();
+
+      document.getElementById('open-curtain-btn').addEventListener('click', liftCurtain);
+      document.getElementById('reopen-curtain-btn').addEventListener('click', lowerCurtain);
+
+      document.getElementById('modal-ics-btn').addEventListener('click', () => {
+        if (currentModalPerf) {
+          const slug = currentModalPerf.id;
+          downloadIcsFile([currentModalPerf], `${slug}-${currentModalPerf.dateDisplay.replace(/\./g, '-')}.ics`);
+        }
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', closePerformanceModal);
+      document.getElementById('performance-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'performance-modal') {
+          closePerformanceModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && currentModalPerf) {
+          closePerformanceModal();
+        }
+      });
+
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('bg-[#e5c158]', isSelected);
+            b.classList.toggle('text-[#160308]', isSelected);
+            b.classList.toggle('bg-[#2b0610]/80', !isSelected);
+            b.classList.toggle('text-[#f9f3e3]', !isSelected);
+          });
+          renderPerformances();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
