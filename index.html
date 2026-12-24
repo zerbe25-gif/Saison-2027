@@ -469,18 +469,18 @@
   </div>
 
   <!-- =====================================================================
-       МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ СПЕКТАКЛЯ (МОБИЛЬНЫЙ ВИД)
+       МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ СПЕКТАКЛЯ (КОМПАКТНЫЙ ЦЕНТР НА ПК)
        ===================================================================== -->
   <div
     id="performance-modal"
-    class="fixed inset-0 z-50 hidden items-end justify-center p-0 bg-black/80 backdrop-blur-sm overflow-x-hidden"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm overflow-x-hidden"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-title"
   >
     <div
       id="modal-panel"
-      class="relative flex flex-col w-full max-w-[100vw] max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-3xl bg-[#1d040b] border-t border-[#e5c158]/60 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-[#f9f3e3] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+      class="relative flex flex-col w-full max-w-[100vw] sm:max-w-xl max-h-[92dvh] sm:max-h-[88dvh] overflow-y-auto overflow-x-hidden overscroll-contain rounded-t-3xl sm:rounded-3xl bg-[#1d040b] border-t sm:border border-[#e5c158]/60 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-[#f9f3e3] pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-0"
     >
       <button
         id="close-modal-btn"
@@ -493,9 +493,9 @@
         </svg>
       </button>
 
-      <div id="modal-media-container" class="relative shrink-0 h-48 w-full overflow-hidden bg-[#120206]"></div>
+      <div id="modal-media-container" class="relative shrink-0 h-48 sm:h-56 w-full overflow-hidden bg-[#120206]"></div>
 
-      <div class="relative z-10 flex-1 shrink-0 p-4 sm:p-5 space-y-4 min-w-0 bg-[#1d040b]">
+      <div class="relative z-10 flex-1 shrink-0 p-4 sm:p-6 space-y-4 min-w-0 bg-[#1d040b]">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span id="modal-genre" class="px-3 py-1 rounded-full bg-[#e5c158]/15 border border-[#e5c158]/40 text-[#e5c158] font-medium"></span>
           <span id="modal-venue" class="px-3 py-1 rounded-full bg-[#2b0610] border border-[#e5c158]/25 text-[#dfd3b8]"></span>
@@ -559,6 +559,8 @@
   </div>
 
   <script>
+    const IMAGES_DIR = 'images/';
+
     const PERFORMANCES = [
       {
         id: 'les-boreades',
@@ -569,7 +571,7 @@
         dateFormattedRu: '15 января 2027, пятница',
         time: '19:00',
         venue: 'Großes Haus',
-        image: 'Les Boreades.jpg',
+        image: 'images/Les Boreades.jpg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3774/',
         isoStart: '20270115T190000',
         isoEnd: '20270115T214500',
@@ -587,7 +589,7 @@
         dateFormattedRu: '5 февраля 2027, пятница',
         time: '19:00',
         venue: 'Kleines Haus',
-        image: 'The Boza are Kissing.jpeg',
+        image: 'images/The Boza are Kissing.jpeg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3901/',
         isoStart: '20270205T190000',
         isoEnd: '20270205T204500',
@@ -605,7 +607,7 @@
         dateFormattedRu: '26 марта 2027, пятница',
         time: '18:00',
         venue: 'Großes Haus',
-        image: 'Die tote Stadt.jpg',
+        image: 'images/Die tote Stadt.jpg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3893/',
         isoStart: '20270326T180000',
         isoEnd: '20270326T205000',
@@ -623,7 +625,7 @@
         dateFormattedRu: '25 апреля 2027, воскресенье',
         time: '17:00',
         venue: 'Großes Haus',
-        image: 'Lohengrin.jpg',
+        image: 'images/Lohengrin.jpg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3775/',
         isoStart: '20270425T170000',
         isoEnd: '20270425T211500',
@@ -641,7 +643,7 @@
         dateFormattedRu: '7 мая 2027, пятница',
         time: '19:00',
         venue: 'Kleines Haus',
-        image: 'Breaking the Waves.jpg',
+        image: 'images/Breaking the Waves.jpg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3776/',
         isoStart: '20270507T190000',
         isoEnd: '20270507T211500',
@@ -659,7 +661,7 @@
         dateFormattedRu: '2 июля 2027, пятница',
         time: '19:30',
         venue: 'Großes Haus',
-        image: 'Black Lichts 1.jpeg',
+        image: 'images/Black Lichts 1.jpeg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3909/',
         isoStart: '20270702T193000',
         isoEnd: '20270702T213000',
@@ -677,7 +679,7 @@
         dateFormattedRu: '23 июля 2027, пятница',
         time: '19:00',
         venue: 'Großes Haus',
-        image: 'Il Trittico.jpeg',
+        image: 'images/Il Trittico.jpeg',
         url: 'https://www.staatstheater-karlsruhe.de/programm/info/3898/',
         isoStart: '20270723T190000',
         isoEnd: '20270723T220000',
@@ -687,6 +689,12 @@
           'Знаменитый триптих Пуччини объединяет три совершенно разных мира в одном вечере: суровую драму «Плащ» (Il tabarro), глубоко трогательную «Сестру Анджелику» (Suor Angelica) и остроумную комедию «Джанни Скикки» (Gianni Schicchi).'
       }
     ];
+
+    function getImageSrc(imagePath) {
+      if (!imagePath) return '';
+      if (/^(https?:\/\/|\/|images\/)/i.test(imagePath)) return imagePath;
+      return `${IMAGES_DIR}${imagePath}`;
+    }
 
     function createFallbackArtworkSvg(perf) {
       const safeTitle = perf.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -846,7 +854,7 @@
         `;
 
         const img = document.createElement('img');
-        img.src = perf.image;
+        img.src = getImageSrc(perf.image);
         img.alt = `${perf.title} — ${perf.venue}`;
         img.className = 'card-img w-full h-full object-cover';
         img.loading = 'lazy';
@@ -913,7 +921,7 @@
 
       mediaContainer.innerHTML = '';
       const img = document.createElement('img');
-      img.src = perf.image;
+      img.src = getImageSrc(perf.image);
       img.alt = perf.title;
       img.className = 'w-full h-full object-cover';
       img.onerror = function () {
